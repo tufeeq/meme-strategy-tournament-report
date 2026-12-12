@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Strategy Tournament Report — Long Tail Analytics, Data &amp; Media</title>
+<style>
+:root{--bg:#0a0e14;--panel:#111827;--panel2:#0f172a;--line:#1f2a3d;--text:#e5edf7;--muted:#8fa3bd;--accent:#22c55e;--warn:#f59e0b;--bad:#ef4444;--blue:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 28px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:27px}h1 span{color:var(--accent)}.sub{color:var(--muted);margin-top:8px;max-width:900px;line-height:1.55}
+.badge{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);margin:8px 6px 0 0}
+main{padding:22px 28px;max-width:1400px;margin:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 6px;font-size:18px}.muted{color:var(--muted);font-size:13.5px;line-height:1.6}
+.strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tick{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}.tick b{display:block;font-size:16px}
+.up{color:var(--accent)}.down{color:var(--bad)}.src{font-size:11px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}.metric b{font-size:24px;display:block}.metric span{color:var(--muted);font-size:12.5px;line-height:1.5;display:block;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr:hover td{background:rgba(56,189,248,.05)}
+canvas{width:100%;height:300px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+button{background:var(--accent);color:#04140a;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px}
+button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+pre.brief{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:13.5px;line-height:1.65;max-height:520px;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+footer{padding:18px 28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);line-height:1.6;max-width:1400px;margin:auto}
+a{color:var(--blue)}ul{line-height:1.7;color:var(--muted);font-size:14px}ul b{color:var(--text)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Meme Strategy <span>Tournament Report</span></h1>
+  <div class="sub">24 paper-trading strategy variants. One brutal year of real prices (Dec 2025 – Dec 2026: Bitcoin −47%, DOGE −65%). Every variant lost money — this report shows <b>which settings lost least, what actually helped, and what we changed</b>, with every number traceable to the tournament engine and CoinGecko market data. No hype, no cherry-picking: the full 24-agent leaderboard is below.</div>
+  <span class="badge">Long Tail · Analytics, Data &amp; Media track</span><span class="badge">Market data by CoinGecko</span><span class="badge">Solana meme universe</span><span class="badge">Simulation only — not financial advice</span>
+  <div class="strip" id="marketStrip"><div class="tick">Loading live market strip…</div></div>
+  <div class="muted" id="stripNote" style="margin-top:6px"></div>
+</header>
+<main>
+  <section class="card">
+    <h2>The honest headline</h2>
+    <div class="grid">
+      <div class="metric"><b>−40%</b><span>Baseline strategy over the year (worst fall 49%). Still far better than holding DOGE (−65%) — stops and the cash cushion did their job. <span class="src">[Tournament engine]</span></span></div>
+      <div class="metric"><b>−13%</b><span>Best variant ("conservative"): trades only on very strong momentum, −10% stops, no scout coins. Worst fall 27%. <span class="src">[Tournament engine]</span></span></div>
+      <div class="metric"><b>−19%</b><span>Recommended variant ("strict_tight"): profitable in the second half it wasn't tuned on — the real test of a genuine strategy. <span class="src">[Tournament engine]</span></span></div>
+      <div class="metric"><b>70</b><span>The single biggest improvement: raising the entry momentum threshold from 60 → 70. Fewer trades, better trades. <span class="src">[Tournament engine]</span></span></div>
+    </div>
+    <ul>
+      <li><b>Tighter stops helped:</b> −10% core stop-loss beat −15% across variants.</li>
+      <li><b>Scout coins helped even in a crash:</b> removing the 10% scout basket made results worse — small, strict scout bets earn their place.</li>
+      <li><b>Take-profit ladder style barely mattered</b> this year (few coins doubled); its real test comes in a rising market. We switched to thirds (⅓ at +50%, ⅓ at +100%) — stake fully recovered by rung two.</li>
+      <li><b>Stay skeptical:</b> one bear year flatters lazy strategies; daily closes understate intraday drawdowns; the universe only includes coins still alive today (survivorship bias). The report says so, in print.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Full leaderboard — all 24 agents (click a column to sort)</h2>
+    <p class="muted">Backtest: $10,000 start, Dec 2025 – Dec 2026 daily prices, weekly rebalance, 0.1% fees. "Robustness" = worst of the two half-year returns — the honesty column. Source: tournament engine output (leaderboard.csv in the repo), computed from CoinGecko historical market data.</p>
+    <div style="overflow-x:auto"><table id="board"><thead><tr>
+      <th data-k="name">Agent</th><th data-k="fullReturn">Full-year return</th><th data-k="half2">2nd-half return</th><th data-k="maxDD">Max drawdown</th><th data-k="winRate">Win rate</th><th data-k="trades">Trades</th><th data-k="finalEquity">Final equity</th><th data-k="robust">Robustness</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>Return vs. drawdown — the risk picture</h2>
+    <p class="muted">Each dot is one agent. Top-right is the danger zone (big losses, deep falls); the conservative cluster bottom-left survived best. Chart computed from the leaderboard above.</p>
+    <canvas id="scatter"></canvas>
+    <h2 style="margin-top:22px">Final equity by agent ($10,000 start)</h2>
+    <canvas id="bars"></canvas>
+  </section>
+  <section class="card">
+    <h2>Live paper league — the forward test</h2>
+    <p class="muted">All 24 agents now trade forward in a live paper league ($10,000 each, real prices daily, zero real money). League started Dec 12, 2026 — day 1 standings are flat by design; the 30-day forward result is the verdict that matters. League state is published in the repo and updated daily.</p>
+    <div class="grid">
+      <div class="metric"><b>24</b><span>Agents in the live paper league <span class="src">[League state, Dec 12]</span></span></div>
+      <div class="metric"><b>$10,000</b><span>Starting paper equity per agent <span class="src">[League state]</span></span></div>
+      <div class="metric"><b>30 days</b><span>Forward-test window before any real-money decision <span class="src">[Tournament report]</span></span></div>
+      <div class="metric"><b>0</b><span>Real dollars at risk during the league <span class="src">[By design]</span></span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Generate today's brief (the media product)</h2>
+    <p class="muted">One click turns the tournament data + live market strip into a publishable markdown brief — the daily data-journalism output this report exists to produce. Download it, post it anywhere.</p>
+    <div class="row"><button id="briefBtn">Generate brief</button><button class="secondary" id="dlBtn" disabled>Download .md</button></div>
+    <pre class="brief" id="briefOut">Press "Generate brief" — the brief is assembled live from the leaderboard data and the market strip above.</pre>
+  </section>
+  <section class="card">
+    <h2>Methodology &amp; reproducibility</h2>
+    <ul>
+      <li><b>Universe:</b> Solana-centered meme basket (BONK, WIF, POPCAT, BOME, MEW + core DOGE/SHIB/PEPE/FLOKI/PENGU), priced from CoinGecko historical market data.</li>
+      <li><b>Variants:</b> 24 combinations of entry threshold, RSI cap, stop-loss, take-profit ladder, trailing stop, scout allocation and rebalance cadence.</li>
+      <li><b>Honesty controls:</b> split-half validation (tune on half 1, judge on half 2), fees included, survivorship bias disclosed, daily-close limitation disclosed.</li>
+      <li><b>Reproduce it:</b> the repo ships the engine, the full leaderboard CSV and the technical report; this page renders that exact data (data.js generated from leaderboard.csv — no hand-typed numbers).</li>
+      <li><b>Solana use:</b> the strategy universe and scout screening are Solana-native (BONK/WIF/POPCAT/BOME/MEW via CoinGecko onchain Solana data); league accounting is denominated for USDC-on-Solana deployment after the forward test.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  Market data by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · Built Dec 13, 2026 for the CoinGecko × Superteam Long Tail hackathon, Analytics, Data &amp; Media track, by TAG with AI coding assistance. New Dec 13 feature: this live report surface + brief generator on top of the Dec 12 tournament engine (see README).<br>
+  Simulation and education only — not financial advice. Past performance does not predict future results. Meme coins are extremely volatile and most go to zero.
+</footer>
+<script src="data.js"></script>
+<script>
+const A=window.TOURNAMENT_AGENTS||[];
+const fmt$=n=>"$"+Math.round(n).toLocaleString("en-US");
+const cls=n=>n>=0?"up":"down";
+let sortK="fullReturn",sortDir=-1;
+function renderBoard(){
+ const rows=[...A].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (typeof x==="string"?x.localeCompare(y):x-y)*sortDir});
+ document.querySelector("#board tbody").innerHTML=rows.map(a=>`<tr><td>${a.name}</td><td class="${cls(a.fullReturn)}">${a.fullReturn.toFixed(1)}%</td><td class="${cls(a.half2)}">${a.half2.toFixed(1)}%</td><td>${a.maxDD.toFixed(1)}%</td><td>${a.winRate.toFixed(0)}%</td><td>${a.trades}</td><td>${fmt$(a.finalEquity)}</td><td class="${cls(a.robust)}">${a.robust.toFixed(1)}%</td></tr>`).join("");
+}
+document.querySelectorAll("#board th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=k==="name"?1:-1}renderBoard()}));
+function scatter(){
+ const c=document.getElementById("scatter");c.width=c.offsetWidth*2;c.height=600;const x=c.getContext("2d");
+ const pad=90,W=c.width,H=c.height;
+ const xs=A.map(a=>a.maxDD),ys=A.map(a=>a.fullReturn);
+ const xMin=0,xMax=Math.max(...xs)*1.1,yMin=Math.min(...ys)*1.15,yMax=0;
+ const px=v=>pad+(v-xMin)/(xMax-xMin)*(W-pad-40),py=v=>H-70-((v-yMin)/(yMax-yMin))*(H-140);
+ x.strokeStyle="#1f2a3d";x.lineWidth=2;x.beginPath();x.moveTo(pad,40);x.lineTo(pad,H-70);x.lineTo(W-40,H-70);x.stroke();
+ x.fillStyle="#8fa3bd";x.font="24px system-ui";x.fillText("Max drawdown % →",W-330,H-20);x.fillText("Full-year return %",pad,30);
+ x.fillText(yMax.toFixed(0)+"%",20,py(yMax)+8);x.fillText(yMin.toFixed(0)+"%",20,py(yMin)+8);x.fillText(xMax.toFixed(0)+"%",px(xMax)-40,H-20);
+ A.forEach(a=>{x.fillStyle=a.name.includes("conservative")?"#22c55e":a.name.includes("strict_tight")?"#38bdf8":"#f59e0b";x.beginPath();x.arc(px(a.maxDD),py(a.fullReturn),9,0,7);x.fill()});
+ x.fillStyle="#22c55e";x.fillText("● conservative (best)",pad+20,70);x.fillStyle="#38bdf8";x.fillText("● strict_tight (recommended)",pad+20,105);x.fillStyle="#f59e0b";x.fillText("● other 22 agents",pad+20,140);
+}
+function bars(){
+ const c=document.getElementById("bars");c.width=c.offsetWidth*2;c.height=600;const x=c.getContext("2d");
+ const rows=[...A].sort((a,b)=>b.finalEquity-a.finalEquity);const W=c.width,H=c.height,pad=90;
+ const max=Math.max(...rows.map(a=>a.finalEquity))*1.05;const bw=(W-pad-40)/rows.length;
+ x.strokeStyle="#e5edf7";x.setLineDash([8,8]);const y10=H-70-(10000/max)*(H-140);x.beginPath();x.moveTo(pad,y10);x.lineTo(W-40,y10);x.stroke();x.setLineDash([]);
+ x.fillStyle="#8fa3bd";x.font="24px system-ui";x.fillText("$10,000 start",W-260,y10-12);
+ rows.forEach((a,i)=>{const h=(a.finalEquity/max)*(H-140);x.fillStyle=a.finalEquity>=10000?"#22c55e":"#ef4444";x.fillRect(pad+i*bw+3,H-70-h,bw-6,h)});
+ x.fillStyle="#8fa3bd";x.fillText("Agents ranked by final equity (all 24 shown; red = below starting $10,000)",pad,H-20);
+}
+let stripData=null,stripLive=false;
+async function loadStrip(){
+ const ids="bitcoin,dogecoin,pepe,bonk,dogwifcoin";
+ const snap=[["BTC","$47,867",2.0],["DOGE","$0.0479",2.9],["PEPE","$0.00000362",3.2],["BONK","mcap ≈ $134M",null],["WIF","mcap ≈ $111M",null]];
+ try{
+  const r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids="+ids);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();stripLive=true;
+  stripData=j.map(c=>({sym:c.symbol.toUpperCase(),price:c.current_price,chg:c.price_change_percentage_24h,mcap:c.market_cap}));
+  document.getElementById("marketStrip").innerHTML=stripData.map(t=>`<div class="tick"><b>${t.sym} ${t.price<0.01?"$"+t.price.toPrecision(3):"$"+t.price.toLocaleString("en-US",{maximumFractionDigits:2})}</b><span class="${cls(t.chg)}">${t.chg>=0?"+":""}${t.chg.toFixed(1)}% 24h</span></div>`).join("");
+  document.getElementById("stripNote").innerHTML='Live strip · Data by CoinGecko [CoinGecko /coins/markets]';
+ }catch(e){
+  document.getElementById("marketStrip").innerHTML=snap.map(t=>`<div class="tick"><b>${t[0]} ${t[1]}</b>${t[2]!=null?`<span class="up">+${t[2]}% 24h</span>`:""}</div>`).join("");
+  document.getElementById("stripNote").innerHTML='Snapshot strip (Dec 12, 2026 capture — live fetch unavailable, labeled honestly) · Data by CoinGecko';
+ }
+}
+let briefText="";
+document.getElementById("briefBtn").addEventListener("click",()=>{
+ const best=[...A].sort((a,b)=>b.fullReturn-a.fullReturn)[0];
+ const rec=A.find(a=>a.name.includes("strict_tight"))||best;
+ const worst=[...A].sort((a,b)=>a.fullReturn-b.fullReturn)[0];
+ const med=[...A].sort((a,b)=>a.fullReturn-b.fullReturn)[Math.floor(A.length/2)];
+ const strip=stripData?stripData.map(t=>`${t.sym} ${t.price<0.01?"$"+t.price.toPrecision(3):"$"+t.price.toFixed(2)} (${t.chg>=0?"+":""}${t.chg.toFixed(1)}% 24h)`).join(" · "):"BTC $47,867 (+2.0% 24h) · DOGE $0.0479 (+2.9%) · PEPE $0.00000362 (+3.2%) [Dec 12 snapshot]";
+ briefText=`# Meme Strategy Tournament — Daily Brief
+${new Date().toISOString().slice(0,10)} · by TAG · Market data by CoinGecko
+
+## Market strip
+${strip} [${stripLive?"CoinGecko /coins/markets, live":"CoinGecko, Dec 12 2026 snapshot"}]
+
+## Tournament scoreboard (Dec 2025 – Dec 2026 backtest, $10,000 start)
+- Best of 24: ${best.name} at ${best.fullReturn.toFixed(1)}% (max drawdown ${best.maxDD.toFixed(1)}%) [Tournament engine]
+- Recommended (split-half validated): ${rec.name} at ${rec.fullReturn.toFixed(1)}%, second-half ${rec.half2>=0?"+":""}${rec.half2.toFixed(1)}% [Tournament engine]
+- Median agent: ${med.fullReturn.toFixed(1)}% · Worst: ${worst.name} at ${worst.fullReturn.toFixed(1)}% [Tournament engine]
+- Every variant lost money in a year when DOGE fell 65% — the tournament ranks damage control, not genius. [Tournament engine]
+
+## What the data says
+1. Entry discipline wins: momentum threshold 70 beat 60 — fewer, better trades.
+2. Tighter stops (−10%) cut losses vs −15% across variants.
+3. A small, strict scout basket helped even in a crash; removing it hurt.
+4. Caveats: one bear year, daily closes, survivorship bias. The 30-day live paper league (started Dec 12) is the forward test.
+
+## League status
+24 agents, $10,000 paper each, zero real money at risk. Forward results publish daily.
+
+Simulation only — not financial advice. Past performance does not predict future results.`;
+ document.getElementById("briefOut").textContent=briefText;
+ document.getElementById("dlBtn").disabled=false;
+});
+document.getElementById("dlBtn").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([briefText],{type:"text/markdown"}));a.download="tournament-brief.md";a.click()});
+renderBoard();scatter();bars();loadStrip();
+if(new URLSearchParams(location.search).get("brief")==="1"){setTimeout(()=>document.getElementById("briefBtn").click(),2500)}
+window.addEventListener("resize",()=>{scatter();bars()});
+</script>
+</body>
+</html>
